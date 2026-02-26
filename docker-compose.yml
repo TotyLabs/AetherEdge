@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  aetheredge:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "80:80"
+      - "443:443"
+      - "9001:9001"
+      - "9090:9090"
+    volumes:
+      - .:/app
+      - cargo_cache:/usr/local/cargo
+    environment:
+      RUST_LOG: aetheredge=debug
+      AETHEREDGE_CONFIG: /app/config.yaml
+    networks:
+      - aetheredge-net
+
+  # Mock backend services for testing
+  backend-api-1:
+    image: httpbin/httpbin:latest
+    ports:
+      - "8080:80"
+    networks:
+      - aetheredge-net
+
+  backend-api-2:
+    image: httpbin/httpbin:latest
+    ports:
+      - "8081:80"
+    networks:
+      - aetheredge-net
+
+  backend-web-1:
+    image: nginx:latest
+    ports:
+      - "3000:80"
+    networks:
+      - aetheredge-net
+
+volumes:
+  cargo_cache:
+
+networks:
+  aetheredge-net:
+    driver: bridge

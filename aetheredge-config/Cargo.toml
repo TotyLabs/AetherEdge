@@ -1,0 +1,16 @@
+[package]
+name = "aetheredge-config"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+serde_json = "1"
+thiserror = "1"
+tracing = "0.1"
+tokio = { version = "1", features = ["fs", "sync"] }
+notify = { version = "6", features = ["macos_fsevent"] }
+aetheredge-core = { path = "../aetheredge-core" }

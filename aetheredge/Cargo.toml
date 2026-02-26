@@ -1,0 +1,21 @@
+[package]
+name = "aetheredge"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aetheredge"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+aetheredge-core = { path = "../aetheredge-core" }
+aetheredge-config = { path = "../aetheredge-config" }
+aetheredge-security = { path = "../aetheredge-security" }
+aetheredge-wasm = { path = "../aetheredge-wasm" }
+aetheredge-observability = { path = "../aetheredge-observability" }
+aetheredge-admin = { path = "../aetheredge-admin" }

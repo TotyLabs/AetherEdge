@@ -1,0 +1,17 @@
+[package]
+name = "aetheredge-security"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+jsonwebtoken = "9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tracing = "0.1"
+tokio = { version = "1", features = ["sync"] }
+parking_lot = "0.12"
+async-trait = "0.1"
+aetheredge-core = { path = "../aetheredge-core" }

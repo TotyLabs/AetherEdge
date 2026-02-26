@@ -1,0 +1,14 @@
+FROM rust:latest
+
+WORKDIR /app
+
+# Install additional dev tools
+RUN cargo install cargo-watch
+
+# Copy source
+COPY . .
+
+# Expose ports for development
+EXPOSE 80 443 9001 9090
+
+CMD ["cargo", "watch", "-q", "-c", "-w", ".", "-x", "run --bin aetheredge"]
